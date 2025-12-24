@@ -1,8 +1,9 @@
 function processData(data: unknown): string {
-  return data.toUpperCase();
+  return typeof data === "string" ? data.toUpperCase() : "Not a string";
 }
 
 console.log(processData("hello")); // ควรได้ "HELLO"
 console.log(processData(123)); // ควรได้ "Not a string"
 
 // Error ที่เจอคือ
+// ยังไม่ได้เชคว่า data เป็น string ไหมเพราะถ้าไม่ใช่ string จะใช้ toUpperCase() ไม่ได้

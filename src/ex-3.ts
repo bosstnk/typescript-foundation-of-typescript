@@ -1,4 +1,15 @@
-const ordersSample = [
+//Start Coding Here
+type OrderStatus = "pending" | "shipped" | "delivered" | "cancelled";
+type Order = {
+  orderId: string;
+  status: OrderStatus;
+  productName: string;
+  price: number;
+  quantity: number;
+  discount?: number;
+};
+
+const orders: Order[] = [
   {
     orderId: "ORD001",
     status: "pending",
@@ -93,7 +104,22 @@ const ordersSample = [
   },
 ];
 
-//Start Coding Here
+type TotalByStatusWithDiscount = (
+  orders: Order[],
+  targetStatus: OrderStatus
+) => number;
+const totalByStatusWithDiscount: TotalByStatusWithDiscount = (
+  orders,
+  targetStatus
+) => {
+  return orders
+    .filter((order) => order.status === targetStatus)
+    .reduce(
+      (acc, curr) =>
+        acc + curr.price * curr.quantity - (curr.discount ? curr.discount : 0),
+      0
+    );
+};
 
 const totalShipped = totalByStatusWithDiscount(orders, "shipped");
 console.log("Total for shipped orders with discount:", totalShipped);
